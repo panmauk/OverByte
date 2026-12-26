@@ -37,7 +37,7 @@ RUNTIME_X64="${RUNTIME_X64:-$HOME/lvtools/runtime-x86_64}"
 RUNTIME_ARM64="${RUNTIME_ARM64:-$HOME/lvtools/runtime-aarch64}"
 
 VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$HERE/OverByte.Linux.csproj" | head -1)"
-VERSION="${VERSION:-1.0.1}"
+VERSION="${VERSION:-1.0.2}"
 
 MAINTAINER="Panmox <panmauk@users.noreply.github.com>"
 HOMEPAGE="https://panmox.org"
@@ -75,6 +75,9 @@ for arch in "${RIDS[@]}"; do
     -p:DebugType=none -p:DebugSymbols=false -p:PublishSingleFile=false -p:GenerateDocumentationFile=false \
     -o "$WORK/publish/$rid" -v minimal -nologo
   chmod 755 "$WORK/publish/$rid/overbyte"
+  # Licence texts that must travel with the program
+  mkdir -p "$WORK/publish/$rid/licences"
+  cp "$REPO"/licences/linux/*.txt "$WORK/publish/$rid/licences/"
 done
 
 # ── packaging helpers ─────────────────────────────────────────────────────────
@@ -118,11 +121,13 @@ EOF
   cat > "$pkg/usr/share/doc/overbyte/copyright" <<EOF
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: OverByte
-Source: $HOMEPAGE
+Source: https://github.com/panmauk/OverByte
 
 Files: *
-Copyright: Panmox
-License: GPL-3.0
+Copyright: 2026 Gabriel Wenzel
+Comment: Parts made by others keep their own licences. See
+ /opt/overbyte/licences/THIRD-PARTY-NOTICES.txt
+License: GPL-3
  This program is free software: you can redistribute it and/or modify it under
  the terms of the GNU General Public License as published by the Free Software
  Foundation, version 3.

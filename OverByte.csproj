@@ -14,7 +14,7 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <!-- The Linux (Avalonia) port lives in .\linux and must not be globbed into this project. -->
     <DefaultItemExcludes>$(DefaultItemExcludes);linux\**</DefaultItemExcludes>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -44,4 +44,8 @@
     </Content>
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Licence texts that must travel with the program -->
+    <Content Include="licences\windows\*.txt" Link="licences\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
 </Project>
